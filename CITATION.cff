@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this formalization or companion manuscript, please cite it as below."
-title: "Complete Parameter-Rich and Mass-Action Hopf Dichotomy for Three-Intermediate Dual-Phosphorylation Networks in Lean 4"
+title: "Parameter-Rich Hurwitz Stability, Mass-Action Spectral Exclusion, and a GMA Spectral Hopf Witness for Three-Intermediate Dual-Phosphorylation Networks in Lean 4"
 authors:
   - family-names: "Houlberg"
     given-names: "Anders"
@@ -11,7 +11,7 @@ date-released: "2026-12-24"
 keywords:
   - "chemical reaction network theory"
   - "dual phosphorylation"
-  - "Hopf bifurcation"
+  - "spectral Hopf witness"
   - "Routh-Hurwitz criterion"
   - "generalized mass-action kinetics"
   - "Lean 4"
