@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this formalization or companion manuscript, please cite it as below."
+title: "Complete Parameter-Rich and Mass-Action Hopf Dichotomy for Three-Intermediate Dual-Phosphorylation Networks in Lean 4"
+authors:
+  - family-names: "Houlberg"
+    given-names: "Anders"
+    orcid: "https://orcid.org/0009-0001-5943-3957"
+    affiliation: "Ainders Math Lab, Copenhagen, Denmark"
+license: "MIT"
+date-released: "2026-12-24"
+keywords:
+  - "chemical reaction network theory"
+  - "dual phosphorylation"
+  - "Hopf bifurcation"
+  - "Routh-Hurwitz criterion"
+  - "generalized mass-action kinetics"
+  - "Lean 4"
+  - "Mathlib"

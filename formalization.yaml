@@ -1,0 +1,228 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Complete Parameter-Rich and Mass-Action Hopf Dichotomy for Three-Intermediate Dual-Phosphorylation Networks in Lean 4.36.0"
+  description: >-
+    Self-contained Lean 4.36.0 and Mathlib v4.36.0 formalization by Anders
+    Houlberg resolving the complete parameter-rich and mass-action Hopf
+    bifurcation and Hurwitz stability classification of both three-intermediate
+    sequential distributive dual-phosphorylation networks G1 (KS0, KS1, FS2)
+    and G2 (KS0, KS1, FS1) studied by Feliu and Kaihnsa (arXiv:2405.16179;
+    Stud. Appl. Math. 157(3), e70268, 2026), in the parameter-rich kinetic
+    framework of Vassena (arXiv:2608.27081).
+    The repository proves four flagship theorems in Challenge.lean /
+    Solution.lean with pure textbook statements and zero proof-artifact clutter:
+    (1) HopfCRNT.g2_parameter_rich_no_hopf_and_hurwitz: global strict positivity
+    of the Hurwitz determinants Delta_2, Delta_3, Delta_4 > 0 for all 14-tuple
+    positive parameter-rich kinetics on G2 (regardless of the sign of det(-G2)),
+    certified via an exact 2-square integer sum-of-squares decomposition of
+    4*Delta_4(G2) with 172,054 strictly positive remainder monomials, ruling out
+    all nonzero purely imaginary eigenvalues and guaranteeing strict Hurwitz
+    stability whenever -det(G2) > 0;
+    (2) HopfCRNT.g1_parameter_rich_hurwitz_on_positive_det: exact 3-intermediate
+    resolution of Vassena's Conjecture 3.1 on G1, proving that -det(G1) > 0
+    implies Delta_2, Delta_3, Delta_4 > 0 and strict Hurwitz stability globally
+    on R_{>0}^{14} via an exact 125,149-monomial Kronecker-packed polynomial
+    certificate for P_5*Delta_4;
+    (3) HopfCRNT.g1_mass_action_no_hopf: unconditional strict positivity of
+    Delta_3 and complete absence of nonzero purely imaginary eigenvalues at
+    every positive mass-action steady state of G1 with strictly positive
+    reversible rate constants (kappa in R_{>0}^{10}), formally replacing Feliu
+    and Kaihnsa's 9.4-hour Maple computation in the strictly positive reversible
+    regime with a 13-variable kernel-verified algebraic proof;
+    (4) HopfCRNT.g1_parameter_rich_hopf_bifurcation_and_gma_realization: proof
+    that the sharp dichotomy between G1 and G2 is real under parameter-rich
+    kinetics, exhibiting an explicit 1-parameter positive curve on G1 with
+    -det(G1) < 0 everywhere, a unique positive root s* in (5000, 10000) of
+    Delta_4(s) = 0 with transverse Hurwitz crossing Delta_4'(s*) < 0, conjugate
+    purely imaginary eigenvalues +-i*omega* (omega* > 0), strict endpoint
+    spectral separation (all nonreal eigenvalues in the open LHP at s = 1; an
+    open-RHP nonreal eigenvalue at s = 10000), and an explicit 8-species
+    generalized mass-action (GMA) ODE vanishing at unitState = (1,...,1),
+    preserving all three conservation laws, whose entrywise partial derivatives
+    at unitState equal stoichG1 * rateJacG1 (g1HopfCurve s).
+    All certificates are verified purely inside Lean's kernel via Kronecker-packed
+    Nat polynomial arithmetic with zero sorry in Solution, zero native_decide,
+    zero Float, and standard axioms [propext, Classical.choice, Quot.sound] only,
+    independently replayed across three distinct kernel implementations (Lean
+    4.36.0, nanoda_bin, and con-ron --verified), plus a fresh leanchecker --fresh
+    replay and local unsandboxed lake comparator alignment.
+  authors:
+    - "Anders Houlberg"
+  license: "MIT"
+  responsible_maintainers:
+    - "Anders Houlberg"
+
+classification:
+  arxiv:
+    - "math.DS"
+    - "q-bio.MN"
+    - "cs.LO"
+  msc2020:
+    - "34C23"
+    - "92C42"
+    - "68V15"
+
+sources:
+  - title: "Complete Parameter-Rich and Mass-Action Hopf Dichotomy for Three-Intermediate Dual-Phosphorylation Networks in Lean 4"
+    authors:
+      - "Anders Houlberg"
+    id: "dual-phosphorylation-hopf-lean4-v1"
+    type: "original-proof"
+    location: "https://github.com/joangorting/ainders-dual-phosphorylation-hopf-lean4"
+    relationship: "other"
+    author_endorsement: "participated"
+    note: >-
+      Original mathematical proofs and machine-checked Lean 4.36.0 formalization
+      by Anders Houlberg, co-originating in this repository alongside the
+      author's companion v1.0.0 technical manuscript distributed in the v1.0.0
+      release archive; relationship is set to "other" per Palomar original-proof
+      metadata rules.
+  - title: "Network reduction and absence of Hopf Bifurcations in dual phosphorylation networks with three Intermediates"
+    authors:
+      - "Elisenda Feliu"
+      - "Nidhi Kaihnsa"
+    id: "arXiv:2405.16179"
+    type: "paper"
+    location: "https://doi.org/10.1111/sapm.70268"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Studies in Applied Mathematics 157(3), e70268 (2026); arXiv:2405.16179.
+      Primary background analyzing the three-intermediate dual-phosphorylation
+      networks G1 and G2 and proving mass-action absence of Hopf bifurcations
+      for G1 via a 9.4-hour Maple computation. Theorem 3 formally proves the
+      strictly positive reversible mass-action regime (kappa in R_{>0}^{10}).
+  - title: "Sequential and distributive dual futile cycle: Hopf bifurcation can occur under parameter-rich kinetics but cannot occur under mass action kinetics"
+    authors:
+      - "Nicola Vassena"
+    id: "arXiv:2608.27081"
+    type: "paper"
+    location: "https://arxiv.org/abs/2608.27081"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Primary background resolving the four-intermediate mass-action no-Hopf
+      problem and posing Conjecture 3.1 for parameter-rich kinetics on
+      det(-G) > 0; Theorem 2 resolves the three-intermediate analogue on G1.
+
+related_formalizations: []
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "AI-assisted Lean 4 formalization workflow"
+      tool_setup: >-
+        Human-directed mathematical discovery, Lean 4.36.0 / Mathlib v4.36.0
+        proof engineering, and independent pre-submission zero-prior-context
+        cross-family automated audits run outside this repository.
+    - method: "other"
+      framework: "Python/SymPy symbolic polynomial certificate synthesis"
+      tool_setup: >-
+        Untrusted Python/SymPy scripts synthesize the two-square integer SOS
+        decomposition of 4*Delta_4(G2) and the Kronecker-packed polynomial
+        certificates for G1; Lean 4.36.0's kernel independently checks every
+        algebraic certificate end-to-end with zero sorry and zero native_decide.
+  notes: >-
+    Directed, supervised, and maintained by Anders Houlberg (ORCID
+    0009-0001-5943-3957, Ainders Math Lab, Copenhagen). All 12 Lean source
+    files use Lean 4.36.0 module headers with zero sorry in Solution, zero
+    native_decide/ofReduceBool/Float/unsafe/partial/opaque/implemented_by/
+    extern, and standard axioms [propext, Classical.choice, Quot.sound] only.
+    All four flagship Challenge/Solution theorems and their complete transitive
+    dependency closure are independently replayed across Lean 4.36.0,
+    leanchecker --fresh, nanoda_bin, and con-ron --verified alongside local
+    unsandboxed lake comparator alignment.
+
+status:
+  scope: >-
+    Proves all four flagship theorems in Challenge.lean / Solution.lean over R
+    and C for both three-intermediate sequential distributive dual-phosphorylation
+    networks G1 and G2 under parameter-rich, mass-action, and GMA kinetics.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "HopfCRNT.g2_parameter_rich_no_hopf_and_hurwitz"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "HopfCRNT.g1_parameter_rich_hurwitz_on_positive_det"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "HopfCRNT.g1_mass_action_no_hopf"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "HopfCRNT.g1_parameter_rich_hopf_bifurcation_and_gma_realization"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    All definitions in HopfCRNT/Defs.lean match Challenge.lean; Comparator
+    mechanically verifies exact agreement of all four selected theorems and
+    permitted axioms between isolated Challenge.lean and Solution.lean builds.
+    Network naming follows Feliu and Kaihnsa (arXiv:2405.16179) up to species
+    relabelling: G1 has intermediates KS0, KS1, FS2 and G2 has intermediates
+    KS0, KS1, FS1. Theorem 3 (g1_mass_action_no_hopf) applies to strictly
+    positive reversible mass-action rate constants kappa in R_{>0}^{10} at
+    positive steady states x in R_{>0}^8, not degenerate zero-rate boundary
+    limits. Theorem 4 (g1_parameter_rich_hopf_bifurcation_and_gma_realization)
+    certifies a transverse Hurwitz Hopf crossing (Delta_4(s*) = 0, Delta_4'(s*)
+    < 0, conjugate purely imaginary eigenvalues +-i*omega*, strict LHP-to-RHP
+    nonreal spectral separation) and an explicit 8-species GMA ODE on the
+    unstable-determinant region -det(G1) < 0 (where the steady state also has
+    a positive real eigenvalue, so bifurcating periodic orbits are unstable).
+    The companion manuscript's separate 4-intermediate C++ exact expansion
+    (Proposition 1) is outside the Lean formalization.
+
+review:
+  status: "agent-reviewed (human peer review pending)"
+  notes: >-
+    No independent external human peer review of the mathematics has been
+    performed. Anders Houlberg directed the project, inspected theorem
+    statements, provenance metadata, and release artifacts, and approved
+    publication. Pre-submission verification consisted of clean-build
+    multi-kernel verification (lake --wfail build, #print axioms, leanchecker
+    --fresh, nanoda_bin, con-ron --verified, local unsandboxed lake comparator,
+    and concrete non-vacuity checks in Fidelity.lean) plus independent
+    zero-prior-context cross-family automated pre-release audits (0 blockers,
+    0 major findings on the frozen Lean sources). All 12/12 Lean source files
+    plus LICENSE, CITATION.cff, README.md, comparator.json, lakefile.toml,
+    lake-manifest.json, and lean-toolchain (19/20 tracked files) in this v1.0.0
+    release are 100% SHA-256 byte-identical to the audited RC1 manifest
+    (3d58e62ec8ceee07), with only formalization.yaml release metadata and
+    SHA256SUMS.txt refreshed for public repository publication. Palomar's own
+    Linux x86_64 bwrap mechanical verification and automated editorial review
+    run prior to registration and are separate from pre-submission review.
+
+alignment:
+  namespace: "HopfCRNT"
+  statements:
+    - source: "Theorem 1 (G2 Global No-Hopf & Hurwitz): Delta_2, Delta_3, Delta_4 > 0 globally on R_{>0}^{14}, no nonzero purely imaginary eigenvalues, and strict Hurwitz stability whenever -det(G2) > 0"
+      lean: "HopfCRNT.g2_parameter_rich_no_hopf_and_hurwitz"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 2 (G1 Parameter-Rich Hurwitz on -det(G1) > 0): 3-intermediate resolution of Vassena Conjecture 3.1"
+      lean: "HopfCRNT.g1_parameter_rich_hurwitz_on_positive_det"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 3 (G1 Mass-Action No-Hopf): unconditional Delta_3 > 0 and absence of nonzero purely imaginary eigenvalues at every positive mass-action steady state with strictly positive reversible rates kappa in R_{>0}^{10}"
+      lean: "HopfCRNT.g1_mass_action_no_hopf"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 4 (G1 Parameter-Rich Hopf Crossing & GMA Realization): unique positive root s* in (5000, 10000) of Delta_4 = 0 with Delta_4'(s*) < 0, +-i*omega* eigenvalues, strict endpoint spectral separation on -det(G1) < 0, and explicit 8-species GMA ODE"
+      lean: "HopfCRNT.g1_parameter_rich_hopf_bifurcation_and_gma_realization"
+      module: "Solution"
+      status: "proved"

@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "HopfCRNT.g2_parameter_rich_no_hopf_and_hurwitz",
+    "HopfCRNT.g1_parameter_rich_hurwitz_on_positive_det",
+    "HopfCRNT.g1_mass_action_no_hopf",
+    "HopfCRNT.g1_parameter_rich_hopf_bifurcation_and_gma_realization"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

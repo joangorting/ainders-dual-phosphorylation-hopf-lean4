@@ -1,0 +1,28 @@
+name = "ku_hopf_crnt_lean4"
+version = "0.1.0"
+description = "Lean 4.36.0 machine-checked parameter-rich and mass-action Hopf classification of the three-intermediate sequential distributive dual-phosphorylation networks G1 and G2"
+license = "MIT"
+keywords = ["math", "crnt", "hopf-bifurcation", "routh-hurwitz", "dual-phosphorylation", "reaction-networks", "sum-of-squares"]
+defaultTargets = ["HopfCRNT", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "HopfCRNT"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
