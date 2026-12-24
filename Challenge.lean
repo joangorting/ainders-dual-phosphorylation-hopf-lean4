@@ -106,14 +106,15 @@ species `(S₀, S₂, KS₀, KS₁, FS₂, S₁, K, F)` and reactions
 `r₁: S₀+K→KS₀`, `r₂: KS₀→S₀+K`, `r₃: KS₀→S₁+K`, `r₄: S₁+K→KS₁`, `r₅: KS₁→S₁+K`,
 `r₆: KS₁→S₂+K`, `r₇: S₂+F→FS₂`, `r₈: FS₂→S₂+F`, `r₉: FS₂→S₁+F`, `r₁₀: S₁+F→S₀+F`. -/
 def stoichG1 : Matrix (Fin 8) (Fin 10) ℝ :=
-  !![-1,  1,  0,  0,  0,  0,  0,  0,  0,  1;
-      0,  0,  0,  0,  0,  1, -1,  1,  0,  0;
-      1, -1, -1,  0,  0,  0,  0,  0,  0,  0;
-      0,  0,  0,  1, -1, -1,  0,  0,  0,  0;
-      0,  0,  0,  0,  0,  0,  1, -1, -1,  0;
-      0,  0,  1, -1,  1,  0,  0,  0,  1, -1;
-     -1,  1,  1, -1,  1,  1,  0,  0,  0,  0;
-      0,  0,  0,  0,  0,  0, -1,  1,  1,  0]
+  -- cols (0..9): r1  r2  r3  r4  r5  r6  r7  r8  r9  r10
+  !![-1,  1,  0,  0,  0,  0,  0,  0,  0,  1; -- row 0 (S₀):  r1=-1, r2=+1, r10=+1
+      0,  0,  0,  0,  0,  1, -1,  1,  0,  0; -- row 1 (S₂):  r6=+1, r7=-1, r8=+1
+      1, -1, -1,  0,  0,  0,  0,  0,  0,  0; -- row 2 (KS₀): r1=+1, r2=-1, r3=-1
+      0,  0,  0,  1, -1, -1,  0,  0,  0,  0; -- row 3 (KS₁): r4=+1, r5=-1, r6=-1
+      0,  0,  0,  0,  0,  0,  1, -1, -1,  0; -- row 4 (FS₂): r7=+1, r8=-1, r9=-1
+      0,  0,  1, -1,  1,  0,  0,  0,  1, -1; -- row 5 (S₁):  r3=+1, r4=-1, r5=+1, r9=+1, r10=-1
+     -1,  1,  1, -1,  1,  1,  0,  0,  0,  0; -- row 6 (K):   r1=-1, r2=+1, r3=+1, r4=-1, r5=+1, r6=+1
+      0,  0,  0,  0,  0,  0, -1,  1,  1,  0] -- row 7 (F):   r7=-1, r8=+1, r9=+1, r10=0
 
 /-- The 14 positive partial derivatives of reaction rates with respect to reactant
 concentrations for network `G1`. -/
@@ -141,16 +142,17 @@ def ParamsG1.Pos (p : ParamsG1) : Prop :=
 
 /-- Reaction-rate Jacobian `V_G1(p)` (`10 × 8`) of network `G1` in parameter-rich kinetics. -/
 def rateJacG1 (p : ParamsG1) : Matrix (Fin 10) (Fin 8) ℝ :=
-  !![p.a, 0,   0,    0,    0,    0,     p.e1, 0;
-     0,   0,   p.u2, 0,    0,    0,     0,    0;
-     0,   0,   p.u3, 0,    0,    0,     0,    0;
-     0,   0,   0,    0,    0,    p.b4,  p.e4, 0;
-     0,   0,   0,    p.v5, 0,    0,     0,    0;
-     0,   0,   0,    p.v6, 0,    0,     0,    0;
-     0,   p.c, 0,    0,    0,    0,     0,    p.f7;
-     0,   0,   0,    0,    p.x8, 0,     0,    0;
-     0,   0,   0,    0,    p.x9, 0,     0,    0;
-     0,   0,   0,    0,    0,    p.b10, 0,    p.f10]
+  -- cols (0..7): S₀  S₂   KS₀   KS₁   FS₂   S₁     K     F
+  !![p.a, 0,   0,    0,    0,    0,     p.e1, 0;     -- row 0 (r1:  S₀+K→KS₀):  col 0 (S₀)=a,   col 6 (K)=e1
+     0,   0,   p.u2, 0,    0,    0,     0,    0;     -- row 1 (r2:  KS₀→S₀+K):  col 2 (KS₀)=u2
+     0,   0,   p.u3, 0,    0,    0,     0,    0;     -- row 2 (r3:  KS₀→S₁+K):  col 2 (KS₀)=u3
+     0,   0,   0,    0,    0,    p.b4,  p.e4, 0;     -- row 3 (r4:  S₁+K→KS₁):  col 5 (S₁)=b4,  col 6 (K)=e4
+     0,   0,   0,    p.v5, 0,    0,     0,    0;     -- row 4 (r5:  KS₁→S₁+K):  col 3 (KS₁)=v5
+     0,   0,   0,    p.v6, 0,    0,     0,    0;     -- row 5 (r6:  KS₁→S₂+K):  col 3 (KS₁)=v6
+     0,   p.c, 0,    0,    0,    0,     0,    p.f7;  -- row 6 (r7:  S₂+F→FS₂):  col 1 (S₂)=c,   col 7 (F)=f7
+     0,   0,   0,    0,    p.x8, 0,     0,    0;     -- row 7 (r8:  FS₂→S₂+F):  col 4 (FS₂)=x8
+     0,   0,   0,    0,    p.x9, 0,     0,    0;     -- row 8 (r9:  FS₂→S₁+F):  col 4 (FS₂)=x9
+     0,   0,   0,    0,    0,    p.b10, 0,    p.f10] -- row 9 (r10: S₁+F→S₀+F): col 5 (S₁)=b10, col 7 (F)=f10
 
 /-- Reduced `5 × 5` Jacobian of `G1` on the stoichiometric compatibility class
 `(S₀, S₂, KS₀, KS₁, FS₂)`. -/
@@ -227,14 +229,15 @@ species `(S₀, S₂, KS₀, KS₁, FS₁, S₁, K, F)` and reactions
 `r₁..r₆` as in `G1`, plus `r₇: S₂+F→S₁+F`, `r₁₀: S₁+F→FS₁`, `r₁₁: FS₁→S₁+F`,
 `r₁₂: FS₁→S₀+F`. -/
 def stoichG2 : Matrix (Fin 8) (Fin 10) ℝ :=
-  !![-1,  1,  0,  0,  0,  0,  0,  0,  0,  1;
-      0,  0,  0,  0,  0,  1, -1,  0,  0,  0;
-      1, -1, -1,  0,  0,  0,  0,  0,  0,  0;
-      0,  0,  0,  1, -1, -1,  0,  0,  0,  0;
-      0,  0,  0,  0,  0,  0,  0,  1, -1, -1;
-      0,  0,  1, -1,  1,  0,  1, -1,  1,  0;
-     -1,  1,  1, -1,  1,  1,  0,  0,  0,  0;
-      0,  0,  0,  0,  0,  0,  0, -1,  1,  1]
+  -- cols (0..9): r1  r2  r3  r4  r5  r6  r7  r10 r11 r12
+  !![-1,  1,  0,  0,  0,  0,  0,  0,  0,  1; -- row 0 (S₀):  r1=-1, r2=+1, r12=+1
+      0,  0,  0,  0,  0,  1, -1,  0,  0,  0; -- row 1 (S₂):  r6=+1, r7=-1
+      1, -1, -1,  0,  0,  0,  0,  0,  0,  0; -- row 2 (KS₀): r1=+1, r2=-1, r3=-1
+      0,  0,  0,  1, -1, -1,  0,  0,  0,  0; -- row 3 (KS₁): r4=+1, r5=-1, r6=-1
+      0,  0,  0,  0,  0,  0,  0,  1, -1, -1; -- row 4 (FS₁): r7=0,  r10=+1, r11=-1, r12=-1
+      0,  0,  1, -1,  1,  0,  1, -1,  1,  0; -- row 5 (S₁):  r3=+1, r4=-1, r5=+1, r7=+1, r10=-1, r11=+1
+     -1,  1,  1, -1,  1,  1,  0,  0,  0,  0; -- row 6 (K):   r1=-1, r2=+1, r3=+1, r4=-1, r5=+1, r6=+1
+      0,  0,  0,  0,  0,  0,  0, -1,  1,  1] -- row 7 (F):   r7=0 (col 6), r10=-1 (col 7), r11=+1 (col 8), r12=+1 (col 9)
 
 /-- The 14 positive partial derivatives of reaction rates with respect to reactant
 concentrations for network `G2`. -/
@@ -262,16 +265,17 @@ def ParamsG2.Pos (p : ParamsG2) : Prop :=
 
 /-- Reaction-rate Jacobian `V_G2(p)` (`10 × 8`) of network `G2` in parameter-rich kinetics. -/
 def rateJacG2 (p : ParamsG2) : Matrix (Fin 10) (Fin 8) ℝ :=
-  !![p.a, 0,   0,    0,     0,     0,     p.e1, 0;
-     0,   0,   p.u2, 0,     0,     0,     0,    0;
-     0,   0,   p.u3, 0,     0,     0,     0,    0;
-     0,   0,   0,    0,     0,     p.b4,  p.e4, 0;
-     0,   0,   0,    p.v5,  0,     0,     0,    0;
-     0,   0,   0,    p.v6,  0,     0,     0,    0;
-     0,   p.c, 0,    0,     0,     0,     0,    p.f7;
-     0,   0,   0,    0,     0,     p.b10, 0,    p.f10;
-     0,   0,   0,    0,     p.y11, 0,     0,    0;
-     0,   0,   0,    0,     p.y12, 0,     0,    0]
+  -- cols (0..7): S₀  S₂   KS₀   KS₁   FS₁    S₁     K     F
+  !![p.a, 0,   0,    0,     0,     0,     p.e1, 0;     -- row 0 (r1:  S₀+K→KS₀):  col 0 (S₀)=a,   col 6 (K)=e1
+     0,   0,   p.u2, 0,     0,     0,     0,    0;     -- row 1 (r2:  KS₀→S₀+K):  col 2 (KS₀)=u2
+     0,   0,   p.u3, 0,     0,     0,     0,    0;     -- row 2 (r3:  KS₀→S₁+K):  col 2 (KS₀)=u3
+     0,   0,   0,    0,     0,     p.b4,  p.e4, 0;     -- row 3 (r4:  S₁+K→KS₁):  col 5 (S₁)=b4,  col 6 (K)=e4
+     0,   0,   0,    p.v5,  0,     0,     0,    0;     -- row 4 (r5:  KS₁→S₁+K):  col 3 (KS₁)=v5
+     0,   0,   0,    p.v6,  0,     0,     0,    0;     -- row 5 (r6:  KS₁→S₂+K):  col 3 (KS₁)=v6
+     0,   p.c, 0,    0,     0,     0,     0,    p.f7;  -- row 6 (r7:  S₂+F→S₁+F): col 1 (S₂)=c,   col 7 (F)=f7
+     0,   0,   0,    0,     0,     p.b10, 0,    p.f10; -- row 7 (r10: S₁+F→FS₁):  col 5 (S₁)=b10, col 7 (F)=f10
+     0,   0,   0,    0,     p.y11, 0,     0,    0;     -- row 8 (r11: FS₁→S₁+F):  col 3 (KS₁)=0,  col 4 (FS₁)=y11
+     0,   0,   0,    0,     p.y12, 0,     0,    0]     -- row 9 (r12: FS₁→S₀+F):  col 3 (KS₁)=0,  col 4 (FS₁)=y12
 
 /-- Reduced `5 × 5` Jacobian of `G2` on the stoichiometric compatibility class
 `(S₀, S₂, KS₀, KS₁, FS₁)`. -/

@@ -250,14 +250,17 @@ review:
     multi-kernel verification (lake --wfail build, #print axioms, leanchecker
     --fresh, nanoda_bin, con-ron --verified, local unsandboxed lake comparator,
     and concrete non-vacuity checks in Fidelity.lean) plus the independent
-    pre-submission blind automated audits listed above. All 12/12 Lean source
-    files plus LICENSE, comparator.json, lakefile.toml, lake-manifest.json,
-    and lean-toolchain (17/20 tracked files) in this v1.0.1 release are 100%
-    SHA-256 byte-identical to audited RC1 (manifest prefix 3d58e62ec8ceee07);
-    only formalization.yaml, README.md, CITATION.cff, and SHA256SUMS.txt were
-    revised for public metadata precision and scope clarity. Palomar's own
-    Linux x86_64 bwrap mechanical verification and automated editorial review
-    run prior to registration and are separate from pre-submission review.
+    pre-submission blind automated audits listed above. All 11/11 proof/library
+    Lean files (Solution.lean, HopfCRNT.lean, and all 9 HopfCRNT/*.lean modules)
+    plus LICENSE, comparator.json, lakefile.toml, lake-manifest.json, and
+    lean-toolchain (16/20 tracked files) in this v1.0.2 release are 100% SHA-256
+    byte-identical to audited RC1 (manifest prefix 3d58e62ec8ceee07);
+    Challenge.lean received strictly comment-only inline row/column header
+    annotations on stoichG1, rateJacG1, stoichG2, and rateJacG2 (zero Lean code,
+    definition, or theorem changes), alongside metadata/scope alignment in
+    formalization.yaml, README.md, CITATION.cff, and SHA256SUMS.txt. Palomar's
+    own Linux x86_64 bwrap mechanical verification and automated editorial
+    review run prior to registration and are separate from pre-submission review.
 
 alignment:
   namespace: "HopfCRNT"
